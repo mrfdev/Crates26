@@ -2,7 +2,6 @@ package com.hazebyte.crate.cratereloaded.crate.animationV2.events;
 
 import com.hazebyte.crate.cratereloaded.crate.animationV2.Animation;
 import com.hazebyte.crate.cratereloaded.menuV2.InventoryV2;
-import javax.annotation.Nonnull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -10,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
+import org.jetbrains.annotations.NotNull;
 
 @Data
 @Builder
@@ -28,7 +28,7 @@ public class AnimationFrameChangeEvent extends Event {
 
     private static HandlerList handlerList = new HandlerList();
 
-    @Nonnull
+    @NotNull
     @Override
     public HandlerList getHandlers() {
         return handlerList;

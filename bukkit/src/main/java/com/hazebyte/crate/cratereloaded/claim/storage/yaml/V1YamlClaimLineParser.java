@@ -9,9 +9,9 @@ import com.hazebyte.crate.cratereloaded.model.Config;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import javax.annotation.Nonnull;
 import lombok.NonNull;
 import org.bukkit.OfflinePlayer;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * This reads a claim from a Config using the V1 format.
@@ -29,7 +29,7 @@ public class V1YamlClaimLineParser implements YamlClaimLineParser {
     }
 
     @Override
-    public Claim apply(@Nonnull OfflinePlayer player, Config config, String key) {
+    public Claim apply(@NotNull OfflinePlayer player, Config config, String key) {
         validateInput(player, config, key);
 
         String timestampString = key;

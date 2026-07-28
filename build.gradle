@@ -4,8 +4,12 @@ plugins {
 }
 
 ext {
-    javaLanguageVersion = 25
-    paperApiVersion = '26.1.2.build.60-stable'
+    pluginVersion = providers.gradleProperty('pluginVersion').get()
+    crateApiVersion = providers.gradleProperty('crateApiVersion').get()
+    utilsVersion = providers.gradleProperty('utilsVersion').get()
+    javaLanguageVersion = providers.gradleProperty('javaVersion').get().toInteger()
+    paperMinecraftVersion = providers.gradleProperty('paperMinecraftVersion').get()
+    paperApiVersion = providers.gradleProperty('paperApiVersion').get()
     decentHologramsVersion = '2.9.9'
     lombokVersion = '1.18.46'
     mapstructVersion = '1.6.3'
@@ -25,7 +29,11 @@ def includeLocalPluginJars = providers.gradleProperty('includeLocalPluginJars')
 
 allprojects {
     group = project.path == ':api' || project.path == ':utils' ? 'com.hazebyte' : 'com.hazebyte.crate'
-    version = project.path == ':api' ? '2.2.1' : project.path == ':utils' ? '1.0.0' : '2.3.16'
+    version = project.path == ':api'
+            ? rootProject.ext.crateApiVersion
+            : project.path == ':utils'
+            ? rootProject.ext.utilsVersion
+            : rootProject.ext.pluginVersion
 
     repositories {
         mavenCentral()
@@ -122,6 +130,8 @@ project(':utils') {
 
 project(':bukkit') {
     apply plugin: 'com.gradleup.shadow'
+    def filteredPluginVersion = rootProject.ext.pluginVersion
+    def filteredPaperApiVersion = rootProject.ext.paperMinecraftVersion
 
     dependencies {
         implementation project(':api')
@@ -173,7 +183,10 @@ project(':bukkit') {
     tasks.named('processResources') {
         filteringCharset = 'UTF-8'
         filesMatching('plugin.yml') {
-            expand(project: [version: project.version.toString()])
+            expand(project: [
+                    version: filteredPluginVersion,
+                    paperApiVersion: filteredPaperApiVersion
+            ])
         }
     }
 
@@ -199,6 +212,93 @@ project(':bukkit') {
 
 tasks.register('pluginJar') {
     group = 'build'
-    description = 'Builds the shaded CrateReloaded plugin jar for Paper 26.1.2.'
+    description = "Builds the shaded CrateReloaded plugin jar for Paper ${rootProject.ext.paperMinecraftVersion}."
     dependsOn ':bukkit:shadowJar'
+}
+
+def releasePluginVersion = rootProject.ext.pluginVersion
+def releasePaperMinecraftVersion = rootProject.ext.paperMinecraftVersion
+def releasePaperApiVersion = rootProject.ext.paperApiVersion
+def releaseJavaVersion = rootProject.ext.javaLanguageVersion
+def releaseJarTask = project(':bukkit').tasks.named('shadowJar')
+def releaseReadme = rootProject.file('README.md')
+def releasePoms = ['pom.xml', 'bukkit/pom.xml', 'common/pom.xml', 'nms/pom.xml']
+        .collect { rootProject.file(it) }
+
+tasks.register('verifyRelease') {
+    group = 'verification'
+    description = 'Verifies release metadata, jar naming, and Java bytecode compatibility.'
+    dependsOn ':bukkit:shadowJar'
+
+    doLast {
+        def jarFile = releaseJarTask.get().archiveFile.get().asFile
+        def expectedJarName = "CrateReloaded-${releasePluginVersion}.jar"
+        if (jarFile.name != expectedJarName) {
+            throw new GradleException("Expected ${expectedJarName}, found ${jarFile.name}")
+        }
+
+        def zipFile = new java.util.zip.ZipFile(jarFile)
+        try {
+            def pluginEntry = zipFile.getEntry('plugin.yml')
+            if (pluginEntry == null) {
+                throw new GradleException('Built jar does not contain plugin.yml')
+            }
+
+            def pluginYaml = zipFile.getInputStream(pluginEntry).getText('UTF-8')
+            if (!pluginYaml.contains("version: ${releasePluginVersion}")) {
+                throw new GradleException('plugin.yml version does not match pluginVersion')
+            }
+            if (!pluginYaml.contains("api-version: ${releasePaperMinecraftVersion}")) {
+                throw new GradleException('plugin.yml api-version does not match paperMinecraftVersion')
+            }
+
+            def classEntry = zipFile.getEntry('com/hazebyte/crate/cratereloaded/CorePlugin.class')
+            if (classEntry == null) {
+                throw new GradleException('Built jar does not contain CorePlugin.class')
+            }
+
+            def classHeader = new byte[8]
+            def classStream = zipFile.getInputStream(classEntry)
+            try {
+                if (classStream.read(classHeader) != classHeader.length) {
+                    throw new GradleException('Could not read CorePlugin.class header')
+                }
+            } finally {
+                classStream.close()
+            }
+
+            def classMajorVersion = ((classHeader[6] & 0xff) << 8) | (classHeader[7] & 0xff)
+            def expectedClassMajorVersion = 44 + releaseJavaVersion
+            if (classMajorVersion != expectedClassMajorVersion) {
+                throw new GradleException(
+                        "Expected Java ${releaseJavaVersion} class version "
+                                + "${expectedClassMajorVersion}, found ${classMajorVersion}")
+            }
+        } finally {
+            zipFile.close()
+        }
+
+        def readme = releaseReadme.getText('UTF-8')
+        [
+                releasePluginVersion,
+                releasePaperApiVersion,
+                "Java ${releaseJavaVersion}"
+        ].each { expectedValue ->
+            if (!readme.contains(expectedValue.toString())) {
+                throw new GradleException("README.md is missing release value: ${expectedValue}")
+            }
+        }
+
+        releasePoms.each { pomFile ->
+            if (!pomFile.getText('UTF-8')
+                    .contains("<version>${releasePluginVersion}</version>")) {
+                throw new GradleException("${pomFile} does not reference plugin version "
+                        + releasePluginVersion)
+            }
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyRelease')
 }

@@ -2,9 +2,9 @@
 
 [![Build Status](https://github.com/Hazebyte/CrateReloaded/workflows/CI/badge.svg)](https://github.com/Hazebyte/CrateReloaded/actions)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Version](https://img.shields.io/badge/version-2.3.16-green.svg)](https://github.com/Hazebyte/CrateReloaded/releases)
+[![Version](https://img.shields.io/badge/version-2.3.17-green.svg)](https://github.com/mrfdev/Crates26/releases)
 [![Discord](https://img.shields.io/discord/YOUR_DISCORD_ID?label=Discord&logo=discord)](https://discord.gg/0srgnnU1nbB8wMML)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.8--1.21-orange.svg)](https://www.spigotmc.org/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.2-orange.svg)](https://papermc.io/)
 
 A powerful and flexible crate plugin for Minecraft servers. Create customizable crates with animated openings, varied rewards, and a comprehensive claim system. Perfect for Spigot, Paper, and compatible server software.
 
@@ -23,7 +23,8 @@ A powerful and flexible crate plugin for Minecraft servers. Create customizable 
 
 ### Prerequisites
 
-Use Java 25 or newer. The Gradle build targets Paper API `26.1.2.build.60-stable`, matching Paper `26.1.2-60`.
+Use JDK 25 to build. The Gradle build emits Java 25 bytecode and targets Paper API
+`26.2.build.84-stable`, matching stable Paper `26.2-84`.
 
 ```bash
 java -version  # Should show Java 25+
@@ -33,22 +34,18 @@ java -version  # Should show Java 25+
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Hazebyte/CrateReloaded.git
-   cd CrateReloaded
+   git clone https://github.com/mrfdev/Crates26.git
+   cd Crates26
    ```
 
-2. **Initialize git submodules:**
+2. **Build the plugin with Gradle:**
    ```bash
-   ./scripts/init-project.sh
-   ```
-
-3. **Build the plugin with Gradle:**
-   ```bash
+   export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-25.0.4.jdk/Contents/Home
    ./gradlew clean pluginJar
    ```
 
-4. **Find the built JAR:**
-   - Gradle: `bukkit/build/libs/CrateReloaded-2.3.16.jar`
+3. **Find the built JAR:**
+   - Gradle: `bukkit/build/libs/CrateReloaded-2.3.17.jar`
 
 The build uses public API artifacts for Paper, PlaceholderAPI, Vault, CMI/CMILib, HolographicDisplays, and DecentHolograms. Local compile-only plugin jars may be placed in `libs/` or under `servers/**/plugins/`; those folders are ignored by git.
 
@@ -81,7 +78,7 @@ The original Maven files are still present for reference, but the maintained bui
 ### Running Tests
 
 ```bash
-./gradlew test
+./gradlew clean check
 ```
 
 ### Code Quality
