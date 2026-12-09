@@ -5,7 +5,6 @@ import com.hazebyte.crate.api.effect.Category;
 import com.hazebyte.crate.cratereloaded.CorePlugin;
 import com.hazebyte.crate.cratereloaded.component.EffectResolverComponent;
 import com.hazebyte.crate.cratereloaded.component.EffectServiceComponent;
-import com.hazebyte.crate.cratereloaded.model.CrateImpl;
 import com.hazebyte.crate.cratereloaded.provider.effect.EffectWrapper;
 import com.hazebyte.crate.cratereloaded.provider.effect.slikey.SlikeyEffect;
 import com.hazebyte.crate.cratereloaded.util.LocationUtil;

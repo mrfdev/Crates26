@@ -34,7 +34,8 @@ public class AnimationManager {
     private final ClaimExecutor claimExecutor;
     private final Map<UUID, AnimationExecution> ongoingAnimations;
 
-    public AnimationManager(@NonNull JavaPlugin plugin, @NonNull CorePlugin corePlugin, @NonNull ClaimExecutor claimExecutor) {
+    public AnimationManager(
+            @NonNull JavaPlugin plugin, @NonNull CorePlugin corePlugin, @NonNull ClaimExecutor claimExecutor) {
         this.plugin = plugin;
         this.corePlugin = corePlugin;
         this.claimExecutor = claimExecutor;
@@ -52,7 +53,9 @@ public class AnimationManager {
                                                 Player player = Bukkit.getPlayer(uuid);
                                                 return player == null
                                                         || !player.isOnline()
-                                                        || ongoingAnimations.get(uuid).isCancelled();
+                                                        || ongoingAnimations
+                                                                .get(uuid)
+                                                                .isCancelled();
                                             })
                                             .forEach(ongoingAnimations::remove);
                         },
@@ -101,7 +104,8 @@ public class AnimationManager {
             Bukkit.getScheduler()
                     .runTaskLater(
                             corePlugin,
-                            () -> corePlugin.getJavaPluginComponent()
+                            () -> corePlugin
+                                    .getJavaPluginComponent()
                                     .getInventoryManager()
                                     .openInventory(animationExecution.getInventoryV2(), player),
                             1L);
@@ -152,7 +156,8 @@ public class AnimationManager {
     }
 
     public void onFrameChange(@NonNull AnimationFrameChangeEvent event) {
-        val crate = corePlugin.getCrateRegistrar()
+        val crate = corePlugin
+                .getCrateRegistrar()
                 .getCrate(event.getAnimation().getCrateV2().getCrateName());
         val player = event.getAnimation().getPlayer();
         if (event.getCurrentFrameIndex() == event.getAnimation().getFrames().size()) {

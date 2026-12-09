@@ -44,6 +44,7 @@ public class OpenCrateComponentImpl implements OpenCrateComponent {
         this.plugin = plugin;
         this.givePlayerItemsComponent = givePlayerItemsComponent;
     }
+
     @Override
     public CrateOpenResponse openCrate(@NonNull CrateOpenRequest request) {
         // Get CrateV2 (primary) - no conversion needed!
@@ -73,8 +74,7 @@ public class OpenCrateComponentImpl implements OpenCrateComponent {
         // Direct rewards (no animation)
         // Convert to CrateImpl for legacy reward system (temporary)
         CrateImpl crate = CorePlugin.CRATE_MAPPER.toImplementation(crateV2);
-        List<Reward> rewards =
-                plugin.getCrateRegistrar().generateCrateRewards(crate, request.getPlayer());
+        List<Reward> rewards = plugin.getCrateRegistrar().generateCrateRewards(crate, request.getPlayer());
         Runnable runnable = () -> {
             crate.onRewards(
                     request.getPlayer(),
@@ -92,8 +92,7 @@ public class OpenCrateComponentImpl implements OpenCrateComponent {
         Set<RewardExecutorResult> rewardResults = new HashSet<>();
 
         /* Give items */
-        Set<GiveItemExecutorResult> itemResults =
-                givePlayerItemsComponent.giveItems(reward.getItems(), player);
+        Set<GiveItemExecutorResult> itemResults = givePlayerItemsComponent.giveItems(reward.getItems(), player);
         transferItemResults(itemResults, rewardResults);
 
         /* Run commands */

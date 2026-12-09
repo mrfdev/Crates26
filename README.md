@@ -40,8 +40,7 @@ java -version  # Should show Java 25+
 
 2. **Build the plugin with Gradle:**
    ```bash
-   export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-25.0.4.jdk/Contents/Home
-   ./gradlew clean pluginJar
+   ./scripts/gradle-oracle.sh clean pluginJar
    ```
 
 3. **Find the built JAR:**
@@ -92,3 +91,9 @@ make lint
 # Auto-fix formatting issues
 make lint-fix
 ```
+
+### Oracle Java toolchains in CI
+
+GitHub Actions installs the current Oracle JDK 25 and 27 releases using major-version selectors. Gradle and compilation use Oracle 25 with Java 25 bytecode; automated tests use Oracle 27. The workflows pass the action's resolved installation paths into `ONE_MB_BUILD_JAVA_HOME` and `ONE_MB_TEST_JAVA_HOME` and invoke `scripts/gradle-oracle.sh`, which disables additional JDK downloads. On this Mac, the same launcher discovers installed Oracle JDKs dynamically with `java_home`; patch updates need no path edits.
+
+CI builds the maintained Gradle/Paper target from `gradle.properties`; the retained legacy Maven/Spigot release matrix is not the maintained build path. The existing Maven Spotless lint job remains a separate formatting check.

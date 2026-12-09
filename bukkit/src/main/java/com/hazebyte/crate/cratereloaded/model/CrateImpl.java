@@ -18,12 +18,6 @@ import com.hazebyte.crate.cratereloaded.crate.animation.end.BlankEnding;
 import com.hazebyte.crate.cratereloaded.crate.animation.end.BlankWheelEnding;
 import com.hazebyte.crate.cratereloaded.crate.animation.end.RandomEnding;
 import com.hazebyte.crate.cratereloaded.crate.animation.end.RandomWheelEnding;
-import com.hazebyte.crate.cratereloaded.crate.animation.scroller.Csgo;
-import com.hazebyte.crate.cratereloaded.crate.animation.scroller.Heart;
-import com.hazebyte.crate.cratereloaded.crate.animation.scroller.Rectangle;
-import com.hazebyte.crate.cratereloaded.crate.animation.scroller.ReverseCsgo;
-import com.hazebyte.crate.cratereloaded.crate.animation.scroller.ReverseRectangle;
-import com.hazebyte.crate.cratereloaded.crate.animation.scroller.Roulette;
 import com.hazebyte.crate.cratereloaded.provider.effect.EffectWrapper;
 import com.hazebyte.crate.cratereloaded.serialization.CrateSerialization;
 import com.hazebyte.crate.cratereloaded.util.ConfigConstants;
@@ -238,7 +232,8 @@ public class CrateImpl implements Crate {
             this.endAnimationType = EndAnimationType.BLANK;
         }
         if (animation != null) {
-            PluginSettingComponent settings = CorePlugin.getJavaPluginComponent().getPluginSettingComponent();
+            PluginSettingComponent settings =
+                    CorePlugin.getJavaPluginComponent().getPluginSettingComponent();
             switch (this.animationType) {
                 case RECTANGLE:
                 case RECTANGLE_REVERSE:

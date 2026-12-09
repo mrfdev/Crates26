@@ -1,9 +1,9 @@
 package com.hazebyte.crate.cratereloaded.util.item;
 
+import com.google.common.collect.HashMultimap;
 import com.hazebyte.crate.api.ServerVersion;
 import com.hazebyte.crate.api.util.Messenger;
 import com.hazebyte.crate.cratereloaded.CorePlugin;
-import com.google.common.collect.HashMultimap;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
 import com.mojang.authlib.properties.PropertyMap;

@@ -1,6 +1,5 @@
 package com.hazebyte.crate.cratereloaded.parser;
 
-import com.hazebyte.crate.Error;
 import com.hazebyte.crate.api.crate.AnimationType;
 import com.hazebyte.crate.api.crate.CrateType;
 import com.hazebyte.crate.api.crate.EndAnimationType;
@@ -80,7 +79,8 @@ public class YamlCrateV2ParserImpl {
      * @return List of parsed CrateV2 objects
      */
     public List<CrateV2> parse(@NonNull Config config) {
-        log.fine(String.format("Reading Crate Config File (V2): %s", config.getFile().getName()));
+        log.fine(String.format(
+                "Reading Crate Config File (V2): %s", config.getFile().getName()));
 
         if (config.getConfig() == null) {
             throw new RuntimeException("Storage Configuration is not set up correctly");
@@ -120,7 +120,8 @@ public class YamlCrateV2ParserImpl {
 
         if (section == null) {
             log.severe(String.format(
-                    "Crate section [%s] is invalid in file [%s]", crateName, config.getFile().getName()));
+                    "Crate section [%s] is invalid in file [%s]",
+                    crateName, config.getFile().getName()));
             return null;
         }
 
@@ -155,17 +156,15 @@ public class YamlCrateV2ParserImpl {
             ValidationResult validationResult = crateValidator.validate(crate);
             if (!validationResult.isValid()) {
                 log.severe(String.format(
-                        "Crate [%s] failed validation in file [%s]:", crateName, config.getFile().getName()));
+                        "Crate [%s] failed validation in file [%s]:",
+                        crateName, config.getFile().getName()));
                 validationResult.getErrors().forEach(error -> log.severe("  - " + error.getMessage()));
                 return null;
             }
 
             return crate;
         } catch (Exception e) {
-            log.log(
-                    java.util.logging.Level.SEVERE,
-                    String.format("Error building CrateV2 [%s]", crateName),
-                    e);
+            log.log(java.util.logging.Level.SEVERE, String.format("Error building CrateV2 [%s]", crateName), e);
             return null;
         }
     }
@@ -288,8 +287,7 @@ public class YamlCrateV2ParserImpl {
      * @param defaultButton Default button from global settings
      * @return Parsed or default button
      */
-    private ItemStack parseButton(
-            @NonNull ConfigurationSection section, @NonNull String key, ItemStack defaultButton) {
+    private ItemStack parseButton(@NonNull ConfigurationSection section, @NonNull String key, ItemStack defaultButton) {
         if (!section.isSet(key)) {
             return defaultButton;
         }
@@ -345,8 +343,7 @@ public class YamlCrateV2ParserImpl {
      * @param crateName Name of the crate (for logging and effect key generation)
      * @return Map of Category to effect configuration keys
      */
-    private Map<Category, List<String>> parseEffects(
-            @NonNull ConfigurationSection section, @NonNull String crateName) {
+    private Map<Category, List<String>> parseEffects(@NonNull ConfigurationSection section, @NonNull String crateName) {
         Map<Category, List<String>> effectMap = new HashMap<>();
 
         if (!section.isSet("effect")) {

@@ -78,6 +78,7 @@ subprojects {
     java {
         toolchain {
             languageVersion = JavaLanguageVersion.of(rootProject.ext.javaLanguageVersion)
+            vendor = JvmVendorSpec.ORACLE
         }
     }
 
@@ -88,6 +89,10 @@ subprojects {
     }
 
     tasks.withType(Test).configureEach {
+            javaLauncher = javaToolchains.launcherFor {
+                languageVersion = JavaLanguageVersion.of(27)
+                vendor = JvmVendorSpec.ORACLE
+            }
         useJUnitPlatform()
     }
 
