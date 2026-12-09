@@ -170,7 +170,6 @@ project(':bukkit') {
         compileOnly("com.github.decentsoftware-eu.decentholograms:decentholograms:${rootProject.ext.decentHologramsVersion}") {
             transitive = false
         }
-        compileOnly 'com.mojang:authlib:7.0.63'
         compileOnly('com.github.Zrips:CMI-API:9.7.14.3') {
             transitive = false
         }
